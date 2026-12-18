@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "doggy: Bipartite Network Combinators"
+abstract: "Tools to capture and act on bipartite network data in an efficient, tidy manner."
+version: 0.1.19
+date-released: 2026-06-12
+license: GPL-3.0-or-later
+authors:
+  - family-names: Andrews
+    given-names: Kyle
+    email: kyle.c.andrews@gmail.com

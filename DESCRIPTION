@@ -1,0 +1,26 @@
+Package: doggy
+Type: Package
+Title: Bipartite Network Combinators
+Version: 0.1.19
+Author: Kyle Andrews
+Maintainer: Kyle Andrews <kyle.c.andrews@gmail.com>
+Description: Bipartite graphs are common in science. This package makes 
+  it easier to capture and act on this data in an efficient, tidy manner.
+License: GPL (>= 3)
+Copyright: Kyle Andrews (2025)
+Imports:
+    stringr,
+    tibble,
+    dplyr,
+    igraph,
+    tidyr,
+    utils
+Encoding: UTF-8
+LazyData: true
+Suggests: 
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+Config/roxygen2/version: 8.0.0

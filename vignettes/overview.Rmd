@@ -1,0 +1,109 @@
+---
+title: "Package overview"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{overview}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(doggy)
+library(igraph)
+```
+
+## Introduction
+
+The `doggy` package provides a few extra notation systems for [igraph](https://igraph.org/) that are useful for constructing some useful types of networks from text files more easily. These notation systems focus on importing networks that are potentially cyclic, directed, or bipartite graphs. These particular families of networks have broad applications across science and engineering while being relatively simple to construct.
+
+## Directed Networks
+### Untagged Directed Networks
+
+The most basic kind of network are directed networks. They are useful for describing workflows. These are mainly included in the package for convenience and illustration purposes.
+
+```{r}
+dress_plan = 
+  c("A: Put on underwear",
+    "B: Put on pants",
+    "C: Put on shirt",
+    "D: Put on coat",
+    "E: Put on shoes",
+    "F: Leave the house",
+    "A -> B",
+    "A -> C",
+    "C -> D",
+    "D -> E",
+    "B -> E",
+    "E -> F")
+
+dress = read_dg(dress_plan)
+
+plot(
+  dress, 
+  layout = layout_nicely(dress), 
+  vertex.size = 1, 
+  vertex.label.dist = 3, 
+  vertex.label = vertex_attr(dress, "hint"),
+  edge.arrow.size = 0.8
+)
+```
+
+And now `igraph` knows that this object is a directed graph because of how it was constructed.
+
+```{r}
+is_directed(dress)
+```
+
+### Tagged Directed Bipartite Networks
+
+Tagged directed bipartite networks provide are particularly useful for describing a multi-part simultaneous transformations. Note that no quantitative information can be included from the notation, only the raw structure. For now, that additional information must be added separately to the network via its edge attributes.
+
+```{R}
+fops = c("triangle: fuel air heat -> fire",
+         "lasagna: fire pan pasta -> bake",
+         "soup: fire water lentils -> boil",
+         "spaghetti: fire pasta tomato -> fry")
+
+FOP = read_tbg(fops)
+
+plot(
+  FOP, 
+  layout = layout_nicely(FOP), 
+  vertex.size = 0, 
+  vertex.label.dist = 3, 
+  edge.arrow.size = 0.5, 
+  vertex.label.color = ifelse(V(FOP)$type, "red3", "darkblue")
+)
+```
+
+## Undirected Bipartite Networks
+
+Undirected bipartite networks are constructed similarly to directed bipartite networks. The main difference is that there are two types of nodes in a bipartite network. As with all bipartite networks, there are two types of nodes. We can denote the alternative symbol to distinguish one of these, which by default it is *. To signify that we don't want to make a directed graph, we use the `~` symbol to describe the relationship.
+
+```{r}
+RELnet = c("Alice* ~ Bob", "Brenda* ~ Bob", "Cathy* ~ Bob")
+
+REL = read_bg(RELnet, rename_type = TRUE, alternate = "*")
+
+plot(
+  REL, 
+  layout = layout_with_mds(REL), 
+  vertex.size = 2, 
+  vertex.label.dist = 3, 
+  edge.arrow.size = 0.5
+)
+```
+
+And now `igraph` knows that this object is a bipartite graph because it adds a `type` attribute.
+
+```{r}
+is_bipartite(REL)
+```
+
